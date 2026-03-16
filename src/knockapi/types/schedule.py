@@ -3,10 +3,9 @@
 from typing import Dict, List, Optional
 from datetime import datetime
 
-from pydantic import Field as FieldInfo
-
 from .._models import BaseModel
 from .recipient import Recipient
+from .._pydantic import Field as FieldInfo
 from .schedule_repeat_rule import ScheduleRepeatRule
 
 __all__ = ["Schedule"]

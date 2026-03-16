@@ -32,8 +32,12 @@ from ._streaming import Stream, AsyncStream, is_stream_class_type, extract_strea
 from ._exceptions import KnockError, APIResponseValidationError
 
 if TYPE_CHECKING:
+    _PydanticBaseModel = pydantic.BaseModel
+
     from ._models import FinalRequestOptions
     from ._base_client import BaseClient
+else:
+    from ._pydantic import BaseModel as _PydanticBaseModel
 
 
 P = ParamSpec("P")
@@ -215,7 +219,7 @@ class BaseAPIResponse(Generic[R]):
                 origin  # pyright: ignore[reportUnknownArgumentType]
             )
             and not issubclass(origin, BaseModel)
-            and issubclass(origin, pydantic.BaseModel)
+            and (issubclass(origin, _PydanticBaseModel) or issubclass(origin, pydantic.BaseModel))
         ):
             raise TypeError("Pydantic models must subclass our base model type, e.g. `from knockapi import BaseModel`")
 

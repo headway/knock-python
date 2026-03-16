@@ -17,7 +17,7 @@ _ModelT = TypeVar("_ModelT", bound=pydantic.BaseModel)
 # Pyright incorrectly reports some of our functions as overriding a method when they don't
 # pyright: reportIncompatibleMethodOverride=false
 
-PYDANTIC_V1 = pydantic.VERSION.startswith("1.")
+PYDANTIC_V1 = True
 
 if TYPE_CHECKING:
 
@@ -43,16 +43,29 @@ if TYPE_CHECKING:
         ...
 
 else:
-    # v1 re-exports
+    # v1 re-exports — route through pydantic.v1 when v2 is installed
     if PYDANTIC_V1:
-        from pydantic.typing import (
-            get_args as get_args,
-            is_union as is_union,
-            get_origin as get_origin,
-            is_typeddict as is_typeddict,
-            is_literal_type as is_literal_type,
-        )
-        from pydantic.datetime_parse import parse_date as parse_date, parse_datetime as parse_datetime
+        if not pydantic.VERSION.startswith("1."):
+            from pydantic.v1.typing import (  # type: ignore[no-redef]
+                get_args as get_args,
+                is_union as is_union,
+                get_origin as get_origin,
+                is_typeddict as is_typeddict,
+                is_literal_type as is_literal_type,
+            )
+            from pydantic.v1.datetime_parse import (  # type: ignore[no-redef]
+                parse_date as parse_date,
+                parse_datetime as parse_datetime,
+            )
+        else:
+            from pydantic.typing import (
+                get_args as get_args,
+                is_union as is_union,
+                get_origin as get_origin,
+                is_typeddict as is_typeddict,
+                is_literal_type as is_literal_type,
+            )
+            from pydantic.datetime_parse import parse_date as parse_date, parse_datetime as parse_datetime
     else:
         from ._utils import (
             get_args as get_args,
@@ -172,9 +185,14 @@ if TYPE_CHECKING:
 
 else:
     if PYDANTIC_V1:
-        import pydantic.generics
+        if not pydantic.VERSION.startswith("1."):
+            import pydantic.v1.generics  # type: ignore[import-untyped]
 
-        class GenericModel(pydantic.generics.GenericModel, pydantic.BaseModel): ...
+            class GenericModel(pydantic.v1.generics.GenericModel, pydantic.v1.BaseModel): ...  # type: ignore[no-redef]
+        else:
+            import pydantic.generics
+
+            class GenericModel(pydantic.generics.GenericModel, pydantic.BaseModel): ...
     else:
         # there no longer needs to be a distinction in v2 but
         # we still have to create our own subclass to avoid

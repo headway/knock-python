@@ -4,11 +4,10 @@ import builtins
 from typing import Dict, Optional
 from datetime import datetime
 
-from pydantic import Field as FieldInfo
-
 from ..object import Object
 from ..._models import BaseModel
 from ..recipient import Recipient
+from ..._pydantic import Field as FieldInfo
 
 __all__ = ["Subscription"]
 

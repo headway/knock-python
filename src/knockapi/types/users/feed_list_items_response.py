@@ -3,11 +3,10 @@
 from typing import Dict, List, Union, Optional
 from typing_extensions import Literal, TypeAlias
 
-from pydantic import Field as FieldInfo
-
 from ..._models import BaseModel
 from ..activity import Activity
 from ..recipient import Recipient
+from ..._pydantic import Field as FieldInfo
 
 __all__ = [
     "FeedListItemsResponse",

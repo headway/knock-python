@@ -16,12 +16,12 @@ from typing_extensions import Literal
 import httpx
 import pytest
 from respx import MockRouter
-from pydantic import ValidationError
 
 from knockapi import Knock, AsyncKnock, APIResponseValidationError
 from knockapi._types import Omit
 from knockapi._utils import asyncify
 from knockapi._models import BaseModel, FinalRequestOptions
+from knockapi._pydantic import ValidationError
 from knockapi._exceptions import KnockError, APIStatusError, APITimeoutError, APIResponseValidationError
 from knockapi._base_client import (
     DEFAULT_TIMEOUT,
