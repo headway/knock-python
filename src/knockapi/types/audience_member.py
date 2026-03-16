@@ -3,10 +3,9 @@
 from typing import Optional
 from datetime import datetime
 
-from pydantic import Field as FieldInfo
-
 from .user import User
 from .._models import BaseModel
+from .._pydantic import Field as FieldInfo
 
 __all__ = ["AudienceMember"]
 

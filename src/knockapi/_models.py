@@ -67,6 +67,10 @@ from ._constants import RAW_RESPONSE_HEADER
 if TYPE_CHECKING:
     from pydantic_core.core_schema import ModelField, ModelSchema, LiteralSchema, ModelFieldsSchema
 
+    _PydanticV1BaseModel = pydantic.BaseModel
+else:
+    from ._pydantic import BaseModel as _PydanticV1BaseModel
+
 __all__ = ["BaseModel", "GenericModel"]
 
 _T = TypeVar("_T")
@@ -80,7 +84,7 @@ class _ConfigProtocol(Protocol):
     allow_population_by_field_name: bool
 
 
-class BaseModel(pydantic.BaseModel):
+class BaseModel(_PydanticV1BaseModel):  # type: ignore[misc]
     if PYDANTIC_V1:
 
         @property
@@ -89,8 +93,8 @@ class BaseModel(pydantic.BaseModel):
             # a forwards-compat shim for pydantic v2
             return self.__fields_set__  # type: ignore
 
-        class Config(pydantic.BaseConfig):  # pyright: ignore[reportDeprecated]
-            extra: Any = pydantic.Extra.allow  # type: ignore
+        class Config(_PydanticV1BaseModel.Config):  # type: ignore[misc, name-defined]
+            extra = "allow"  # type: ignore
     else:
         model_config: ClassVar[ConfigDict] = ConfigDict(
             extra="allow", defer_build=coerce_boolean(os.environ.get("DEFER_PYDANTIC_BUILD", "true"))
@@ -260,6 +264,7 @@ class BaseModel(pydantic.BaseModel):
             exclude_unset: bool = False,
             exclude_defaults: bool = False,
             exclude_none: bool = False,
+            exclude_computed_fields: bool = False,
             round_trip: bool = False,
             warnings: bool | Literal["none", "warn", "error"] = True,
             context: dict[str, Any] | None = None,
@@ -288,6 +293,8 @@ class BaseModel(pydantic.BaseModel):
             """
             if mode not in {"json", "python"}:
                 raise ValueError("mode must be either 'json' or 'python'")
+            if exclude_computed_fields != False:
+                raise ValueError("exclude_computed_fields is only supported in Pydantic v2")
             if round_trip != False:
                 raise ValueError("round_trip is only supported in Pydantic v2")
             if warnings != True:
@@ -314,12 +321,14 @@ class BaseModel(pydantic.BaseModel):
             self,
             *,
             indent: int | None = None,
+            ensure_ascii: bool = False,
             include: IncEx | None = None,
             exclude: IncEx | None = None,
             by_alias: bool | None = None,
             exclude_unset: bool = False,
             exclude_defaults: bool = False,
             exclude_none: bool = False,
+            exclude_computed_fields: bool = False,
             round_trip: bool = False,
             warnings: bool | Literal["none", "warn", "error"] = True,
             context: dict[str, Any] | None = None,
@@ -344,6 +353,10 @@ class BaseModel(pydantic.BaseModel):
             Returns:
                 A JSON string representation of the model.
             """
+            if ensure_ascii != False:
+                raise ValueError("ensure_ascii is only supported in Pydantic v2")
+            if exclude_computed_fields != False:
+                raise ValueError("exclude_computed_fields is only supported in Pydantic v2")
             if round_trip != False:
                 raise ValueError("round_trip is only supported in Pydantic v2")
             if warnings != True:
@@ -771,7 +784,7 @@ class FinalRequestOptionsInput(TypedDict, total=False):
 
 
 @final
-class FinalRequestOptions(pydantic.BaseModel):
+class FinalRequestOptions(_PydanticV1BaseModel):  # type: ignore[misc]
     method: str
     url: str
     params: Query = {}
@@ -790,7 +803,7 @@ class FinalRequestOptions(pydantic.BaseModel):
 
     if PYDANTIC_V1:
 
-        class Config(pydantic.BaseConfig):  # pyright: ignore[reportDeprecated]
+        class Config(_PydanticV1BaseModel.Config):  # type: ignore[misc, name-defined]
             arbitrary_types_allowed: bool = True
     else:
         model_config: ClassVar[ConfigDict] = ConfigDict(arbitrary_types_allowed=True)

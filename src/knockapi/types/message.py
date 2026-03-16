@@ -4,9 +4,8 @@ from typing import Dict, List, Optional
 from datetime import datetime
 from typing_extensions import Literal
 
-from pydantic import Field as FieldInfo
-
 from .._models import BaseModel
+from .._pydantic import Field as FieldInfo
 from .recipient_reference import RecipientReference
 
 __all__ = ["Message", "Source", "Channel"]

@@ -3,12 +3,17 @@ from __future__ import annotations
 import io
 import base64
 import pathlib
-from typing import Any, Mapping, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Mapping, TypeVar, cast
 from datetime import date, datetime
 from typing_extensions import Literal, get_args, override, get_type_hints as _get_type_hints
 
 import anyio
 import pydantic
+
+if TYPE_CHECKING:
+    _PydanticBaseModel = pydantic.BaseModel
+else:
+    from .._pydantic import BaseModel as _PydanticBaseModel
 
 from ._utils import (
     is_list,
@@ -217,7 +222,7 @@ def _transform_recursive(
             data = _transform_recursive(data, annotation=annotation, inner_type=subtype)
         return data
 
-    if isinstance(data, pydantic.BaseModel):
+    if isinstance(data, _PydanticBaseModel):
         return model_dump(data, exclude_unset=True, mode="json")
 
     annotated_type = _get_annotated_type(annotation)
@@ -383,7 +388,7 @@ async def _async_transform_recursive(
             data = await _async_transform_recursive(data, annotation=annotation, inner_type=subtype)
         return data
 
-    if isinstance(data, pydantic.BaseModel):
+    if isinstance(data, _PydanticBaseModel):
         return model_dump(data, exclude_unset=True, mode="json")
 
     annotated_type = _get_annotated_type(annotation)

@@ -34,9 +34,7 @@ from typing_extensions import Literal, override, get_origin
 import anyio
 import httpx
 import distro
-import pydantic
 from httpx import URL
-from pydantic import PrivateAttr
 
 from . import _exceptions
 from ._qs import Querystring
@@ -61,6 +59,7 @@ from ._types import (
 from ._utils import is_dict, is_list, asyncify, is_given, lru_cache, is_mapping
 from ._compat import PYDANTIC_V1, model_copy, model_dump
 from ._models import GenericModel, FinalRequestOptions, validate_type, construct_type
+from ._pydantic import PrivateAttr, ValidationError as _ValidationError
 from ._response import (
     APIResponse,
     BaseAPIResponse,
@@ -224,7 +223,7 @@ class BasePage(GenericModel, Generic[_T]):
 
 
 class BaseSyncPage(BasePage[_T], Generic[_T]):
-    _client: SyncAPIClient = pydantic.PrivateAttr()
+    _client: SyncAPIClient = PrivateAttr()
 
     def _set_private_attributes(
         self,
@@ -312,7 +311,7 @@ class AsyncPaginator(Generic[_T, AsyncPageT]):
 
 
 class BaseAsyncPage(BasePage[_T], Generic[_T]):
-    _client: AsyncAPIClient = pydantic.PrivateAttr()
+    _client: AsyncAPIClient = PrivateAttr()
 
     def _set_private_attributes(
         self,
@@ -626,7 +625,7 @@ class BaseClient(Generic[_HttpxClientT, _DefaultStreamT]):
                 return cast(ResponseT, validate_type(type_=cast_to, value=data))
 
             return cast(ResponseT, construct_type(type_=cast_to, value=data))
-        except pydantic.ValidationError as err:
+        except _ValidationError as err:
             raise APIResponseValidationError(response=response, body=data) from err
 
     @property

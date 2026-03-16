@@ -3,9 +3,8 @@
 from typing import List, Optional
 from typing_extensions import Literal
 
-from pydantic import Field as FieldInfo
-
 from .._models import BaseModel
+from .._pydantic import Field as FieldInfo
 
 __all__ = ["ScheduleRepeatRule"]
 

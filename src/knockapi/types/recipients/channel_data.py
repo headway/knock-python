@@ -3,9 +3,8 @@
 from typing import List, Union, Optional
 from typing_extensions import Literal, TypeAlias
 
-from pydantic import Field as FieldInfo
-
 from ..._models import BaseModel
+from ..._pydantic import Field as FieldInfo
 from .push_channel_data import PushChannelData
 from .slack_channel_data import SlackChannelData
 from .discord_channel_data import DiscordChannelData

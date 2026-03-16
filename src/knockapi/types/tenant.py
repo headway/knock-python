@@ -2,9 +2,8 @@
 
 from typing import TYPE_CHECKING, Dict, Optional
 
-from pydantic import Field as FieldInfo
-
 from .._models import BaseModel
+from .._pydantic import Field as FieldInfo
 from .recipients.preference_set import PreferenceSet
 
 __all__ = ["Tenant", "Settings", "SettingsBranding"]
