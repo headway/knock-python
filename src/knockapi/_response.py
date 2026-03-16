@@ -219,7 +219,7 @@ class BaseAPIResponse(Generic[R]):
                 origin  # pyright: ignore[reportUnknownArgumentType]
             )
             and not issubclass(origin, BaseModel)
-            and issubclass(origin, _PydanticBaseModel)
+            and (issubclass(origin, _PydanticBaseModel) or issubclass(origin, pydantic.BaseModel))
         ):
             raise TypeError("Pydantic models must subclass our base model type, e.g. `from knockapi import BaseModel`")
 

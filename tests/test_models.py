@@ -5,11 +5,11 @@ from typing_extensions import Literal, Annotated, TypeAliasType
 
 import pytest
 import pydantic
-from pydantic import Field
 
 from knockapi._utils import PropertyInfo
 from knockapi._compat import PYDANTIC_V1, parse_obj, model_dump, model_json
 from knockapi._models import BaseModel, construct_type
+from knockapi._pydantic import Field
 
 
 class BasicModel(BaseModel):
