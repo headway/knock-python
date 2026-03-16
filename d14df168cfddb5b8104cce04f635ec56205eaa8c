@@ -1,0 +1,23 @@
+src/knockapi/_response.py
+  8154104f14a7cd4a 222
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.1.11",
+  "base_commit_sha": "d14df168cfddb5b8104cce04f635ec56205eaa8c",
+  "prompts": {
+    "8154104f14a7cd4a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ebf1a8a9-e53a-4601-a667-7133f0228a58",
+        "model": "claude-opus-4-6"
+      },
+      "human_author": "mmanzur2 <maliat.manzur@findheadway.com>",
+      "messages": [],
+      "total_additions": 3,
+      "total_deletions": 3,
+      "accepted_lines": 3,
+      "overriden_lines": 0
+    }
+  }
+}
